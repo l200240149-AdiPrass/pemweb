@@ -56,15 +56,11 @@ RUN chmod 754 /usr/local/bin/start-nginx
 COPY . /var/www/html
 WORKDIR /var/www/html
 
-# Membuat file SQLite dan menjalankan migrasi + seeder saat build image
-RUN touch /var/www/html/database/database.sqlite \
-    && chown -R www-data:www-data /var/www/html/database \
-    && php /var/www/html/artisan migrate --seed --force
-
-
-# 4. Setup application dependencies 
+# 4. Setup application dependencies & SQLite database
 RUN composer install --optimize-autoloader --no-dev \
-    && mkdir -p storage/logs \
+    && mkdir -p storage/logs database \
+    && touch /var/www/html/database/database.sqlite \
+    && DB_CONNECTION=sqlite DB_DATABASE=/var/www/html/database/database.sqlite php artisan migrate --seed --force \
     && php artisan optimize:clear \
     && chown -R www-data:www-data /var/www/html \
     && echo "MAILTO=\"\"\n* * * * * www-data /usr/bin/php /var/www/html/artisan schedule:run" > /etc/cron.d/laravel \
@@ -72,10 +68,6 @@ RUN composer install --optimize-autoloader --no-dev \
         \$middleware->trustProxies(at: "*");\
     ' bootstrap/app.php; \ 
     if [ -d .fly ]; then cp .fly/entrypoint.sh /entrypoint; chmod +x /entrypoint; fi;
-
-
-
-
 
 # 5. Setup Entrypoint
 EXPOSE 8080
