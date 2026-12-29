@@ -1,11 +1,9 @@
-# fly.toml app configuration file generated for pemweb on 2026-12-29T08:55:45Z
-#
-# See https://docs.fly.io/reference/configuration for information about how to use this file.
-#
+# fly.toml app configuration file for pemweb
 
 app = 'pemweb'
 primary_region = 'iad'
 console_command = 'php /var/www/html/artisan tinker'
+swap_size_mb = 512
 
 [build]
   [build.args]
@@ -14,8 +12,12 @@ console_command = 'php /var/www/html/artisan tinker'
 
 [env]
   APP_ENV = 'production'
+  APP_DEBUG = 'true'
+  APP_URL = 'https://fly.dev'
+  DB_CONNECTION = 'sqlite'
+  CACHE_STORE = 'file'
   LOG_CHANNEL = 'stderr'
-  LOG_LEVEL = 'info'
+  LOG_LEVEL = 'debug'
   LOG_STDERR_FORMATTER = 'Monolog\Formatter\JsonFormatter'
   SESSION_DRIVER = 'cookie'
   SESSION_SECURE_COOKIE = 'true'
@@ -29,6 +31,6 @@ console_command = 'php /var/www/html/artisan tinker'
   processes = ['app']
 
 [[vm]]
-  memory = '256mb'
+  memory = '512mb'
   cpu_kind = 'shared'
   cpus = 1
