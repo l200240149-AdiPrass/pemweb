@@ -1,16 +1,17 @@
 <?php
 
 /**
- * Seeder data contoh. Membuat kategori, organisasi, dan kegiatan contoh; satu kegiatan juga diberi pamflet contoh.
+ * Seeder data contoh. Membuat akun admin, kategori, organisasi, dan kegiatan contoh; satu kegiatan juga diberi pamflet contoh.
  */
-
 
 namespace Database\Seeders;
 
 use App\Models\Activity;
 use App\Models\Category;
 use App\Models\Organization;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -19,6 +20,15 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Membuat akun admin otomatis (jika belum ada)
+        User::firstOrCreate(
+            ['email' => 'admin@ruangkampus.com'],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('admin12345'),
+            ]
+        );
+
         $entries = [
             ['Organisasi Mahasiswa', 'BEM Universitas', 'Wadah aspirasi dan kolaborasi mahasiswa di tingkat universitas.', 'Dialog Kampus: Suara Mahasiswa', 5, 'Aula Rektorat', 'Ruang dialog terbuka untuk membahas ide, aspirasi, dan masa depan kampus.'],
             ['Seni & Budaya', 'UKM Seni Ruang Kreasi', 'Komunitas untuk berkarya dan berekspresi melalui seni pertunjukan dan visual.', 'Pentas Seni: Ekspresi Nusantara', 9, 'Gedung Kesenian', 'Panggung untuk menikmati musik, tari, dan karya seni dari berbagai daerah di Indonesia.'],
