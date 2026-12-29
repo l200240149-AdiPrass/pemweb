@@ -11,7 +11,6 @@ use App\Models\Category;
 use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -20,12 +19,13 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Membuat akun admin otomatis (jika belum ada)
-        User::firstOrCreate(
+        // Membuat akun admin otomatis (dengan status is_admin = true)
+        User::updateOrCreate(
             ['email' => 'admin@ruangkampus.com'],
             [
                 'name' => 'Admin',
-                'password' => Hash::make('admin12345'),
+                'password' => 'admin12345678',
+                'is_admin' => true,
             ]
         );
 
