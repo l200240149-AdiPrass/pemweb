@@ -20,14 +20,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Membuat akun admin otomatis (dengan status is_admin = true)
-        User::updateOrCreate(
-            ['email' => 'admin@ruangkampus.com'],
-            [
-                'name' => 'Admin',
-                'password' => 'admin12345678',
-                'is_admin' => true,
-            ]
-        );
+        $admin = User::firstOrNew(['email' => 'admin@ruangkampus.com']);
+        $admin->name = 'Admin';
+        $admin->password = 'admin12345678';
+        $admin->is_admin = true;
+        $admin->save();
 
         $entries = [
             ['Organisasi Mahasiswa', 'BEM Universitas', 'Wadah aspirasi dan kolaborasi mahasiswa di tingkat universitas.', 'Dialog Kampus: Suara Mahasiswa', 5, 'Aula Rektorat', 'Ruang dialog terbuka untuk membahas ide, aspirasi, dan masa depan kampus.'],
